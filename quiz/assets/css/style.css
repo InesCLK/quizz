@@ -1,0 +1,185 @@
+@font-face {
+    font-family: "mapolice";
+    src: url("../../fonts/horseshoes.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: #fff;
+    font-family: "mapolice", sans-serif;
+    font-size: 44px;
+    background:
+        linear-gradient(rgba(8, 8, 25, 0.45), rgba(8, 8, 25, 0.62)),
+        url("../../images/quiz-background.jpg"),
+        url("../../images/background.jpeg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    padding-top: 22px;
+}
+
+h1 {
+    margin: 0;
+    color: #7de7ff;
+    text-shadow: 0 0 14px #00c8ff, 0 0 26px #ff3eb5;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    padding: 28px 16px;
+}
+
+section {
+    width: min(920px, 94vw);
+    padding: 28px;
+    background: rgba(10, 12, 35, 0.78);
+    border: 2px solid rgba(125, 231, 255, 0.55);
+    border-radius: 22px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45), 0 0 28px rgba(255, 62, 181, 0.25);
+}
+
+.boutonquestion {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+#question {
+    margin: 0 0 24px;
+    color: #fff;
+    text-shadow: 0 0 12px rgba(125, 231, 255, 0.8);
+}
+
+.lesboutons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+#bouton1,
+#bouton2,
+#bouton3,
+#bouton4 {
+    min-height: 76px;
+    padding: 14px 18px;
+    color: #fff;
+    font-family: "mapolice", sans-serif;
+    font-size: 32px;
+    background: rgba(13, 28, 72, 0.9);
+    border: 2px solid rgba(125, 231, 255, 0.7);
+    border-radius: 14px;
+    box-shadow: 0 0 18px rgba(0, 200, 255, 0.18);
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#bouton1:hover,
+#bouton2:hover,
+#bouton3:hover,
+#bouton4:hover {
+    transform: translateY(-2px);
+    border-color: #ff3eb5;
+    box-shadow: 0 0 20px rgba(255, 62, 181, 0.4);
+}
+
+#bouton1.correct,
+#bouton2.correct,
+#bouton3.correct,
+#bouton4.correct {
+    color: #052615;
+    background: #34d66f;
+    border-color: #93ffb6;
+    box-shadow: 0 0 24px rgba(52, 214, 111, 0.9);
+}
+
+#bouton1.wrong,
+#bouton2.wrong,
+#bouton3.wrong,
+#bouton4.wrong {
+    color: #fff;
+    background: #e63946;
+    border-color: #ff9aa2;
+    box-shadow: 0 0 24px rgba(230, 57, 70, 0.9);
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+.intro-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(8px);
+}
+
+.intro-popup.hidden {
+    display: none;
+}
+
+.intro-card {
+    width: min(760px, 92vw);
+    padding: 18px;
+    text-align: center;
+    background: rgba(9, 10, 28, 0.95);
+    border: 2px solid rgba(255, 62, 181, 0.75);
+    border-radius: 22px;
+    box-shadow: 0 0 36px rgba(255, 62, 181, 0.35), 0 18px 70px rgba(0, 0, 0, 0.6);
+}
+
+.intro-card img {
+    display: block;
+    width: 100%;
+    max-height: 62vh;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+#start-quiz {
+    margin-top: 16px;
+    padding: 12px 34px;
+    color: #0a0b22;
+    font-family: "mapolice", sans-serif;
+    font-size: 32px;
+    background: #7de7ff;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: 0 0 18px rgba(125, 231, 255, 0.85);
+    cursor: pointer;
+}
+
+@media (max-width: 720px) {
+    body {
+        font-size: 32px;
+    }
+
+    .lesboutons {
+        grid-template-columns: 1fr;
+    }
+
+    #bouton1,
+    #bouton2,
+    #bouton3,
+    #bouton4,
+    #start-quiz {
+        font-size: 26px;
+    }
+}
